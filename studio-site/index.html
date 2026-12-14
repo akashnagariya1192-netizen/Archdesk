@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nagariya Architects</title>
+<meta name="description" content="Nagariya Architects is an architecture and interior design studio in Bhopal, established in 2018, designing homes, hospitality and commercial spaces.">
 <meta name="claude:search" content="Dark portfolio website for an architecture studio. The home page shows a drifting grid of project images behind a huge wide studio name; a projects page lists work in large uppercase rows with tags and year, highlighting the hovered row and showing its image beside the cursor. Also has studio, contact and project detail pages, a light mode and a giant scrolling footer wordmark. Similar to a minimal designer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alata&family=Archivo:wdth,wght@125,600..700&display=swap" rel="stylesheet">
@@ -96,12 +97,29 @@ footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .note{color:var(--dim);font-size:13px;padding:16px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drift{transform:none}}
-</style>
-</head>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin:56px 0;border-top:1px solid var(--line)}
+.figs div{padding-top:20px}.figs b{display:block;font-size:clamp(44px,6vw,88px);line-height:1}.figs span{color:var(--dim)}
+.h2{font-size:clamp(32px,4.5vw,64px);line-height:1;margin:clamp(64px,9vw,120px) 0 40px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px}
+.people figure{margin:0 0 18px;aspect-ratio:4/5;overflow:hidden;background:#111}
+.people h3{margin:0;font-size:26px;font-weight:400}.people small{color:var(--dim);display:block;margin-top:4px}
+.people q{display:block;margin-top:16px;font-size:20px;max-width:34ch}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px 48px;padding:32px 0;border-top:1px solid var(--line)}
+.sv h3{margin:0;font-size:clamp(26px,3vw,40px);font-weight:400}.sv p{margin:0 0 14px;color:var(--dim);max-width:56ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px}
+.steps div{border-top:2px solid var(--acc);padding-top:16px}.steps b{display:block;font-weight:400;font-size:19px}.steps span{color:var(--dim);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-bottom:40px}
+.gal figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#111}
+.nextp{display:block;border-top:1px solid var(--line);padding:32px 0 8px}.nextp span{color:var(--dim)}.nextp b{display:block;font-size:clamp(36px,6vw,96px);line-height:1;margin-top:8px}.nextp:hover b{color:var(--acc)}
+.light .nextp:hover b{color:var(--ink);text-decoration:underline}
+.client{color:var(--dim);font-size:clamp(13px,1.2vw,16px);min-width:9ch;text-align:right}.row:hover .client{color:var(--on-acc)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);font-size:15px}.btn:hover{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+@media(max-width:720px){.client{display:none}}
+</style></head>
 <body>
 <header><div class="wrap">
   <a class="logo wide" href="#home">Nagariya Architects</a>
-  <nav class="cap"><a href="#projects">Projects</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+  <nav class="cap"><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <button id="theme" aria-label="Switch light or dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 
@@ -111,27 +129,45 @@ footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
     <div class="drift" id="drift"><div class="grid" id="grid"></div></div>
     <div class="veil"></div>
     <h1 class="wide">Nagariya Architects</h1>
-    <p class="bio">An architecture and interior design studio in Bhopal. We design homes, workplaces and public buildings shaped by climate, light and the way people use them.</p>
+    <p class="bio">Architecture and interiors for homes, workplaces and hospitality, designed in Bhopal since 2018.</p>
   </div>
 </section>
 
 <section id="v-projects">
   <div class="wrap"><h1 class="ph wide">Projects</h1></div>
   <div class="list" id="list"><div class="peek" id="peek"></div></div>
-  <div class="wrap note">Sample projects. Replace with your own.</div>
 </section>
 
-<section id="v-about">
+<section id="v-studio">
   <div class="wrap">
     <h1 class="ph wide">Studio</h1>
     <div class="about">
       <div>
-        <p>Nagariya Architects works from first sketch to final handover. Every project starts with the plot, the sun path and the brief, and ends with a building that is easy to live in and maintain.</p>
-        <p>Design, approvals, working drawings, BOQs and site supervision are handled under one roof.</p>
-        <ul class="svc"><li>Residential architecture<span>Homes, villas, housing</span></li><li>Commercial<span>Offices, retail</span></li><li>Institutional<span>Schools, public buildings</span></li><li>Interior design<span>Turnkey interiors</span></li><li>Approvals and supervision<span>Drawings to site</span></li></ul>
+        <p>Thoughtful spaces. A lasting sense of belonging.</p>
+        <p>Nagariya Architects is an architecture and interior design studio in Bhopal, founded in 2018 by Ar. Akash Nagariya and Ar. Aditi Gupta. We design homes, hospitality and commercial spaces around the people who use them, starting by listening to your aspirations, routines and site.</p>
+        <p>Clear planning, natural materials, considered light and resolved details: spaces that feel personal, work comfortably and age gracefully.</p>
       </div>
       <figure id="aboutImg"></figure>
     </div>
+    <div class="figs">
+      <div><b class="wide">2018</b><span>established in Bhopal</span></div>
+      <div><b class="wide">3</b><span>sectors: residential, commercial, hospitality</span></div>
+      <div><b class="wide">2</b><span>co-founders, both architects</span></div>
+    </div>
+    <h2 class="h2 wide">The co-founders</h2>
+    <p class="lead">Two perspectives. One shared vision. Partners in life and practice, Akash and Aditi run a studio where conversation guides decisions and every project gets thoughtful attention.</p>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section id="v-services">
+  <div class="wrap">
+    <h1 class="ph wide">Services</h1>
+    <p class="lead">One studio from first sketch to site: architecture, interiors, visualisation and estimates.</p>
+    <div id="svc"></div>
+    <h2 class="h2 wide">The process</h2>
+    <div class="steps" id="steps"></div>
+    <p style="margin-top:56px"><a class="btn cap" href="#contact">Start a project</a></p>
   </div>
 </section>
 
@@ -139,12 +175,12 @@ footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
   <div class="wrap contact">
     <div>
       <h2 class="wide">Let's build together.</h2>
-      <p class="lead">Planning a home, office or interior? Tell us about your site and brief.</p>
-      <a class="ci" href="mailto:hello@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>hello@example.com</a>
-      <a class="ci" href="https://instagram.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@nagariya.architects</a>
-      <a class="ci" href="tel:+910000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+91 00000 00000</a>
-      <div class="based"><small class="cap">Based in</small>Bhopal, Madhya Pradesh</div>
-      <p class="note">Email, Instagram handle and phone are placeholders.</p>
+      <p class="lead">Tell us about your site and what you want to build.</p>
+      <a class="ci" href="mailto:connect@nagariyaarchitects.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>connect@nagariyaarchitects.com</a>
+      <a class="ci" href="https://wa.me/919203630730?text=Hello%20Nagariya%20Architects%2C%20I%20would%20like%20to%20discuss%20a%20project."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+91 92036 30730 (WhatsApp)</a>
+      <a class="ci" href="https://www.instagram.com/nagariyaarchitects/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@nagariyaarchitects</a>
+      <a class="ci" href="https://share.google/sxKWbkdKTExOTjwcP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Google reviews and directions</a>
+      <div class="based"><small class="cap">Studio</small>06, Second Floor, Virasha STC, Bawadia Kalan,<br>Bhopal (M.P.) 462039</div>
     </div>
     <figure id="contactImg"></figure>
   </div>
@@ -155,48 +191,75 @@ footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
 
 <footer>
   <div class="wrap fcols">
-    <div><h4 class="cap">Location</h4><p>Bhopal, MP</p><p>India</p></div>
-    <div><h4 class="cap">Gallery</h4><a href="#projects">Projects</a><a href="#about">Studio</a><a href="#contact">Contact</a></div>
-    <div><h4 class="cap">Contact</h4><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+910000000000">+91 00000 00000</a></div>
-    <div><h4 class="cap">Legal</h4><p style="color:var(--dim)">© <span id="yr"></span> Nagariya Architects</p></div>
+    <div><h4 class="cap">Location</h4><p>06, Second Floor, Virasha STC</p><p>Bawadia Kalan, Bhopal (M.P.) 462039</p></div>
+    <div><h4 class="cap">Studio</h4><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><h4 class="cap">Contact</h4><a href="mailto:connect@nagariyaarchitects.com">connect@nagariyaarchitects.com</a><a href="https://wa.me/919203630730">+91 92036 30730</a><a href="https://www.instagram.com/nagariyaarchitects/">Instagram</a><a href="https://share.google/sxKWbkdKTExOTjwcP">Google</a></div>
+    <div><h4 class="cap">Legal</h4><p style="color:var(--dim)">© <span id="yr"></span> Nagariya Architects · Est. 2018</p></div>
   </div>
-  <div class="mq" aria-hidden="true"><div><span class="wide">NAGARIYA ARCHITECTS —</span><span class="wide">NAGARIYA ARCHITECTS —</span></div></div>
+  <div class="mq" aria-hidden="true"><div><span class="wide">@NAGARIYAARCHITECTS —</span><span class="wide">@NAGARIYAARCHITECTS —</span></div></div>
 </footer>
 
 <script>
 {
-  // EDIT HERE. Add photos: put files in images/ and set img:'images/name.jpg' (and gallery:[...]).
+  // Photos: put files at assets/img/<folder>/NN.jpg (e.g. assets/img/vyas/05.jpg) next to this page.
+  // Same folder names as the earlier site. Missing photos show a drawn placeholder.
+  const IMG=(k,n)=>`assets/img/${k}/${String(n).padStart(2,'0')}.jpg`;
+  const GAL=(k,ns)=>(typeof ns==='number'?Array.from({length:ns},(_,i)=>i+1):ns).map(n=>IMG(k,n));
   const projects=[
-    {id:'courtyard-house',name:'Courtyard House',tags:['Residential','Villa'],year:2024,place:'Bhopal',area:'4,200 sq ft',text:'A family home arranged around a shaded central courtyard that pulls breeze through every room.'},
-    {id:'lakeview-offices',name:'Lakeview Offices',tags:['Commercial','Workplace'],year:2024,place:'Bhopal',area:'18,000 sq ft',text:'A four-storey office block with deep window reveals to cut glare and heat gain.'},
-    {id:'brick-villa',name:'Brick Villa',tags:['Residential','Brick'],year:2024,place:'Sehore',area:'3,600 sq ft',text:'Exposed brick, jaali screens and a stepped roof terrace.'},
-    {id:'library-pavilion',name:'Library Pavilion',tags:['Institutional','Public'],year:2023,place:'Bhopal',area:'6,500 sq ft',text:'A reading hall lit from above with north-facing clerestories.'},
-    {id:'terrace-homes',name:'Terrace Homes',tags:['Housing','Residential'],year:2023,place:'Indore',area:'12 units',text:'Row houses with private terraces stepping down the slope.'},
-    {id:'studio-interior',name:'Studio Interior',tags:['Interior','Workspace'],year:2023,place:'Bhopal',area:'1,800 sq ft',text:'A warm, timber-lined design studio with flexible work tables.'},
-    {id:'hillside-retreat',name:'Hillside Retreat',tags:['Residential','Weekend home'],year:2022,place:'Pachmarhi',area:'2,900 sq ft',text:'Stone walls and wide verandahs looking over the valley.'},
-    {id:'market-hall',name:'Market Hall',tags:['Public','Concept'],year:2022,place:'Bhopal',area:'22,000 sq ft',text:'A naturally ventilated market under a folded concrete roof.'}
+    {id:'vyas-residence',name:'Vyas Residence',tags:['Residential','Architecture'],client:'Mr. Vyas',cover:IMG('vyas',5),gallery:GAL('vyas',16),
+     text:'A three-storey home built from stacked white frames that hold timber-clad rooms and stone panels. A screen of dark vertical fins marks the stair core and rises above the roof, while deep balconies shade the glazing.\n\nAt night, warm lighting picks out the timber, the stone and the entrance nameplate wall.'},
+    {id:'pahariya-residence',name:'Pahariya Residence',tags:['Residential','Architecture'],client:'Mr. Pahariya',cover:IMG('pahariya',1),gallery:GAL('pahariya',14),
+     text:'A two-storey home set behind a low boundary wall. A white frame wraps the upper floor, dark vertical fins mark the stair, and a timber-lined canopy shelters the porch.\n\nBeige stone cladding and large glazed openings keep the street front calm and open.'},
+    {id:'suhane-residence',name:'Suhane Residence',tags:['Residential','Architecture'],client:'Mr. Suhane',cover:IMG('suhane',4),gallery:GAL('suhane',8),
+     text:'Deep, timber-lined roof overhangs float above a stone-clad facade. Tall arched windows bring light into the main rooms, and a stone nameplate wall with timber gates frames the entrance.'},
+    {id:'hotel-the-nisha',name:'Hotel The Nisha',tags:['Hospitality','Hotel'],client:'Mr. Khan',cover:IMG('khan',4),gallery:GAL('khan',[4,3,2,1]),
+     text:'A three-storey hotel in white textured plaster with rounded corners, deep balconies and a full-height strip of dark glazing.\n\nA black steel canopy marks the guest entrance, and the rear opens onto a lawn and pool for guests.'},
+    {id:'singh-residence',name:'Singh Residence',tags:['Interiors','Living room'],client:'Ms. Singh',cover:IMG('singh',2),gallery:GAL('singh',[2,1,3,4]),
+     text:'A living room with deep navy sofas set against a panelled white wall, and a partition of timber shelves and slim black rods that lets light through.\n\nA wall-mounted console with cane shutters and botanical panels forms a quiet prayer corner.'},
+    {id:'chungwani-residence',name:'Chungwani Residence',tags:['Interiors','Living room'],client:'Mr. Chungwani',cover:IMG('chungwani',4),gallery:GAL('chungwani',4),
+     text:'Living room interiors built around a terracotta arch set into fluted wall panels. Soft beige upholstery, warm timber for the doors and TV unit, and cove lighting keep the room light and calm.'},
+    {id:'r-gupta-residence',name:'R. Gupta Residence',tags:['Interiors','Bedroom'],client:'Mr. Gupta',cover:IMG('rgupta',6),gallery:GAL('rgupta',[6,7,5,2,9,1,3,4,8]),
+     text:'A bedroom with an upholstered panel headboard, floating timber side tables and a wardrobe behind black-framed fluted glass doors.\n\nCove lighting, sheer curtains and light timber flooring keep the room soft and warm through the day.'},
+    {id:'a-gupta-residence',name:'A. Gupta Residence',tags:['Interiors','Bedroom'],client:'Mr. Gupta',cover:IMG('gupta',2),gallery:GAL('gupta',2),
+     text:'A bedroom with a glass-fronted walk-in wardrobe, a fluted timber headboard wall and a built-in study desk. Warm cove lighting and soft neutral fabrics keep it restful.'}
   ];
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const skies=['#1b2340','#2a1d18','#14262b','#24304A','#2b2416','#1f1f24','#16211a','#2a1a24'];
-  const art=(i,w,h,v=0)=>{
-    const k=(i+v)%8,sky=skies[k],s=((i*37+v*23)%40)/100,warm=['#C9A96E','#B8912F','#E2C677'][k%3];
-    const win=[0,1,2,3,4].map(j=>`<rect x="${w*(.16+j*.14)}" y="${h*(.55+s*.4)}" width="${w*.07}" height="${h*.12}" fill="${j%2?warm:'#0006'}"/>`).join('');
-    return `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(projects[i].name)}"><defs><linearGradient id="g${i}${v}${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${i}${v}${w})"/><rect x="${w*.1}" y="${h*(.42+s*.3)}" width="${w*.8}" height="${h}" fill="#d9d4ca" opacity=".9"/><rect x="${w*(.22+s*.3)}" y="${h*(.25+s*.3)}" width="${w*.45}" height="${h*.2}" fill="#eee9df"/><rect x="${w*.06}" y="${h*(.4+s*.3)}" width="${w*.88}" height="${h*.025}" fill="#111"/>${win}<rect y="${h*.9}" width="${w}" height="${h*.1}" fill="#0a0a0a"/></svg>`;
-  };
-  const pic=(p,w,h,v=0)=>{const src=v?(p.gallery||[])[v-1]:p.img;return src?`<img class="art" src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:art(projects.indexOf(p),w,h,v)};
-  const $=id=>document.getElementById(id);
+  const team=[
+    {name:'Ar. Akash Nagariya',role:'Co-founder · Architect',img:'assets/img/team/akash.jpg',q:'Every project begins with understanding how someone wants to live, work or feel in a space.'},
+    {name:'Ar. Aditi Gupta',role:'Co-founder · Architect',img:'assets/img/team/aditi.jpg',q:'A space gets its character from how its details, materials and colours work together.'}
+  ];
+  const services=[
+    ['Architecture','New buildings from concept to working drawings: homes, offices, shops and hospitality venues.',['Site study','Concept design','Plans, sections, elevations','Working drawings']],
+    ['Interior design','Layouts, materials, lighting and furniture for homes, restaurants and workspaces, drawn for carpenters and contractors.',['Space planning','Material boards','Lighting','Joinery drawings']],
+    ['Visualisation','3D views and walkthroughs so you can see the space and decide before it is built.',['3D renders','Walkthroughs','Twinmotion','V-Ray']],
+    ['Estimates & BOQ','Bills of quantities and cost estimates in feet-based units, with market rates for Madhya Pradesh.',['BOQ','Rate analysis','Cost comparison']],
+    ['Venues & hospitality','Planning for marriage gardens, restaurants and guest rooms, where circulation, service and events must work together.',['Lawns & banquets','Restaurants','Guest accommodation']]
+  ];
+  const steps=[['Brief & site','We visit the site and agree on needs and budget.'],['Concept','Options with plans and early 3D views.'],['Design','Detailed plans, materials and estimates.'],['Drawings & BOQ','Working drawings and quantities for tendering.'],['On site','Drawings explained and details resolved during construction.']];
 
-  $('grid').innerHTML=projects.map(p=>`<figure>${pic(p,300,400)}</figure>`).join('');
-  $('list').insertAdjacentHTML('beforeend',projects.map((p,i)=>`<a class="row" href="#p-${p.id}" data-i="${i}"><div class="wrap"><h3>${esc(p.name)}</h3><div class="tags cap">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="yr">${p.year}</span></div></a>`).join(''));
-  $('aboutImg').innerHTML=art(3,400,500,2);
-  $('contactImg').innerHTML=art(0,400,500,3);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $=id=>document.getElementById(id);
+  const skies=['#1b2340','#2a1d18','#14262b','#24304A','#2b2416','#1f1f24','#16211a','#2a1a24'];
+  const art=(i,w,h)=>{const sky=skies[i%8],s=((i*37)%40)/100,warm=['#C9A96E','#B8912F','#E2C677'][i%3];
+    const win=[0,1,2,3,4].map(j=>`<rect x="${w*(.16+j*.14)}" y="${h*(.55+s*.4)}" width="${w*.07}" height="${h*.12}" fill="${j%2?warm:'#0006'}"/>`).join('');
+    return `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="${sky}"/><rect y="${h*.6}" width="${w}" height="${h*.4}" fill="#050505" opacity=".6"/><rect x="${w*.1}" y="${h*(.42+s*.3)}" width="${w*.8}" height="${h}" fill="#d9d4ca" opacity=".9"/><rect x="${w*(.22+s*.3)}" y="${h*(.25+s*.3)}" width="${w*.45}" height="${h*.2}" fill="#eee9df"/><rect x="${w*.06}" y="${h*(.4+s*.3)}" width="${w*.88}" height="${h*.025}" fill="#111"/>${win}<rect y="${h*.9}" width="${w}" height="${h*.1}" fill="#0a0a0a"/></svg>`};
+  // real photo, falling back to drawing if the file is missing
+  const pic=(src,alt,i,w,h)=>`<img class="art" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-i="${i}" data-w="${w}" data-h="${h}">`;
+  document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.i!=null&&!t.dataset.f){t.dataset.f=1;t.outerHTML=t.dataset.i>=100?`<div class="art wide" style="display:grid;place-items:center;font-size:72px;color:var(--dim);background:#141414">${esc(t.alt.replace('Ar. ','').split(' ').map(w=>w[0]).join(''))}</div>`:art(+t.dataset.i,+t.dataset.w,+t.dataset.h)}},true);
+
+  $('grid').innerHTML=projects.map((p,i)=>`<figure>${pic(p.cover,p.name,i,300,400)}</figure>`).join('');
+  $('list').insertAdjacentHTML('beforeend',projects.map((p,i)=>`<a class="row" href="#p-${p.id}" data-i="${i}"><div class="wrap"><h3>${esc(p.name)}</h3><div class="tags cap">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="client">${esc(p.client)}</span></div></a>`).join(''));
+  $('aboutImg').innerHTML=pic(projects[0].gallery[1],'Vyas Residence',0,400,500);
+  $('contactImg').innerHTML=pic(projects[3].cover,'Hotel The Nisha',3,400,500);
+  $('people').innerHTML=team.map((t,i)=>`<div><figure>${pic(t.img,t.name,i+100,400,500)}</figure><h3>${esc(t.name)}</h3><small class="cap">${esc(t.role)}</small><q>${esc(t.q)}</q></div>`).join('');
+  $('svc').innerHTML=services.map(s=>`<div class="sv"><h3>${esc(s[0])}</h3><div><p>${esc(s[1])}</p><div class="tags cap" style="justify-content:flex-start">${s[2].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></div>`).join('');
+  $('steps').innerHTML=steps.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
   $('yr').textContent=new Date().getFullYear();
 
   // hover preview
   const list=$('list'),peek=$('peek');let cur=-1;
   list.addEventListener('mousemove',e=>{
     const row=e.target.closest('.row');if(!row){peek.classList.remove('on');cur=-1;return}
-    const i=+row.dataset.i;if(i!==cur){cur=i;peek.innerHTML=pic(projects[i],460,613)}
+    const i=+row.dataset.i;if(i!==cur){cur=i;peek.innerHTML=pic(projects[i].cover,projects[i].name,i,460,613)}
     const r=list.getBoundingClientRect(),h=peek.offsetHeight;
     peek.style.setProperty('--py',Math.max(0,Math.min(r.height-h,e.clientY-r.top-h/2))+'px');
     peek.classList.add('on');
@@ -218,13 +281,16 @@ footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
   const route=()=>{
     let h=location.hash.slice(1)||'home',v=h;
     if(h.startsWith('p-')){
-      const p=projects.find(x=>'p-'+x.id===h);
-      if(p){v='detail';$('detail').innerHTML=`<h1 class="ph wide" style="padding-bottom:32px">${esc(p.name)}</h1><a class="back" href="#projects">← All projects</a><div class="dmeta"><div>Type<b>${p.tags.map(esc).join(', ')}</b></div><div>Location<b>${esc(p.place)}</b></div><div>Year<b>${p.year}</b></div><div>Size<b>${esc(p.area)}</b></div></div><p class="dtext">${esc(p.text)}</p><div class="dgrid">${[0,1,2].map(n=>`<figure>${pic(p,n?600:1200,n?450:600,n)}</figure>`).join('')}</div>`}else v='projects';
+      const i=projects.findIndex(x=>'p-'+x.id===h);
+      if(i>=0){const p=projects[i],n=projects[(i+1)%projects.length];v='detail';
+        $('detail').innerHTML=`<h1 class="ph wide" style="padding-bottom:32px">${esc(p.name)}</h1><a class="back" href="#projects">← All projects</a><div class="dmeta"><div>Type<b>${p.tags.map(esc).join(' · ')}</b></div><div>Client<b>${esc(p.client)}</b></div></div>${p.text.split('\n\n').map(t=>`<p class="dtext">${esc(t)}</p>`).join('')}<p style="margin:8px 0 56px"><a class="btn cap" href="#contact">Discuss a similar project</a></p><div class="gal">${p.gallery.map((g,k)=>`<figure>${pic(g,p.name+', view '+(k+1),i+k,600,450)}</figure>`).join('')}</div><a class="nextp" href="#p-${n.id}"><span>Next project</span><b class="wide">${esc(n.name)} →</b></a>`}
+      else v='projects';
     }
     if(!$('v-'+v))v='home';
     document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
-    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(v==='detail'?'projects':v)));
     document.querySelector('footer').style.display=v==='home'?'none':'';
+    document.title=(v==='home'?'':(v==='detail'?$('detail').querySelector('h1').textContent:v[0].toUpperCase()+v.slice(1))+' · ')+'Nagariya Architects';
     window.scrollTo(0,0);
   };
   addEventListener('hashchange',route);route();
