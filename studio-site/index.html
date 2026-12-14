@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagariya Architects</title>
+<meta name="claude:search" content="Portfolio website for an architecture studio. A full-screen grid of project images drifts with the mouse behind a large centred studio name, with a short bio at bottom left. Below sit a project list, a studio section and contact details. Similar to a minimal architect or designer portfolio homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF0F4,#0E131B);--ink:light-dark(#24304A,#E8ECF2);--dim:light-dark(#66707E,#98A1AD);--line:light-dark(#D9DDE4,#2A3444);--gold:light-dark(#967321,#E2C677)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Archivo','Inter',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px);font-size:15px}
+header b{font:18px 'Alata',sans-serif;font-weight:400}
+nav{display:flex;gap:clamp(14px,3vw,32px)}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--gold)}
+.hero{position:relative;height:100svh;overflow:hidden}
+.drift{position:absolute;inset:-48px;display:flex;align-items:center;justify-content:center;transform:translate3d(var(--x,0),var(--y,0),0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px);padding:64px;width:100%;max-width:1280px}
+.grid figure{margin:0;aspect-ratio:3/4;overflow:hidden;opacity:.6}
+.grid svg,.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.hero h1{position:absolute;inset:0;z-index:2;margin:0;display:grid;place-items:center;text-align:center;font:400 clamp(48px,11vw,150px)/1.02 'Alata',sans-serif;letter-spacing:-.02em;padding:0 16px}
+.bio{position:absolute;z-index:2;left:clamp(16px,4vw,48px);bottom:clamp(28px,5vw,48px);max-width:380px;margin:0;color:color-mix(in srgb,var(--ink) 85%,transparent);font-size:clamp(14px,1.4vw,16px)}
+section.band{max-width:1240px;margin:0 auto;padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px);border-top:1px solid var(--line)}
+h2{font:400 clamp(32px,4.5vw,52px)/1.05 'Alata',sans-serif;margin:0 0 40px}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:40px 28px}
+.work article svg{width:100%;aspect-ratio:4/3;display:block}
+.work h3{font:400 22px 'Alata',sans-serif;margin:14px 0 2px}
+.work p{margin:0;color:var(--dim);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+.cols p{margin:0 0 16px;max-width:62ch}
+.svc{list-style:none;padding:0;margin:0}
+.svc li{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+.contact a{font:400 clamp(24px,3.4vw,40px) 'Alata',sans-serif;text-decoration:none;display:inline-block;padding:6px 0}
+.contact a:hover{color:var(--gold)}
+.note{color:var(--dim);font-size:13px;margin-top:28px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px clamp(16px,4vw,48px);border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:48px 24px}.grid figure:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.drift{transition:none;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Nagariya Architects</b><nav><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav></header>
+
+<section class="hero" id="hero">
+  <div class="drift" id="drift"><div class="grid" id="grid"></div></div>
+  <div class="veil"></div>
+  <h1>Nagariya Architects</h1>
+  <p class="bio">An architecture and interior design studio in Bhopal. We design homes, workplaces and public buildings shaped by climate, light and the way people use them.</p>
+</section>
+
+<section class="band" id="work">
+  <h2>Selected work</h2>
+  <div class="work" id="list"></div>
+  <p class="note">Sample projects and drawings. Replace with your own photos and details.</p>
+</section>
+
+<section class="band" id="studio">
+  <h2>Studio</h2>
+  <div class="cols">
+    <div>
+      <p>Nagariya Architects works from concept to site. Each project starts with the plot, the sun path and the brief, and ends with a building that is easy to live in and maintain.</p>
+      <p>We handle design, approvals, working drawings, BOQs and site supervision under one roof.</p>
+    </div>
+    <ul class="svc"><li>Residential architecture</li><li>Commercial and institutional buildings</li><li>Interior design</li><li>Planning and approvals</li><li>Site supervision</li></ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <h2>Start a project</h2>
+  <a href="mailto:hello@example.com">hello@example.com</a><br>
+  <a href="tel:+910000000000">+91 00000 00000</a>
+  <p>Bhopal, Madhya Pradesh</p>
+  <p class="note">Placeholder email and phone. Replace before going live.</p>
+</section>
+
+<footer><span>© <span id="yr"></span> Nagariya Architects</span><span>Bhopal</span></footer>
+
+<script>
+{
+  // Edit this list: put your own photos in images/ and set img:'images/file.jpg'
+  const projects=[
+    {name:'Courtyard House',type:'Residence',k:0},
+    {name:'Lakeview Offices',type:'Commercial',k:1},
+    {name:'Brick Villa',type:'Residence',k:2},
+    {name:'Library Pavilion',type:'Institutional',k:3},
+    {name:'Terrace Homes',type:'Housing',k:4},
+    {name:'Studio Interior',type:'Interior',k:5},
+    {name:'Hillside Retreat',type:'Residence',k:6},
+    {name:'Market Hall',type:'Public',k:7}
+  ];
+  const tones=['#24304A','#B8912F','#3A6EA5','#7F8A99','#1C2532','#C9A96E','#556070','#967321'];
+  const art=(i,w,h)=>{
+    const c=tones[i%8],d=tones[(i+3)%8],s=(i*37)%60;
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${projects[i].name}">
+<rect width="${w}" height="${h}" fill="${c}"/>
+<rect x="${w*.12}" y="${h*.38+s}" width="${w*.76}" height="${h*.5}" fill="${d}" opacity=".85"/>
+<rect x="${w*.22+s}" y="${h*.2}" width="${w*.4}" height="${h*.3}" fill="#E9ECF1" opacity=".9"/>
+<g fill="${c}" opacity=".7">${[0,1,2,3].map(j=>`<rect x="${w*.18+j*w*.17}" y="${h*.56+s}" width="${w*.09}" height="${h*.14}"/>`).join('')}</g>
+<line x1="0" y1="${h*.88}" x2="${w}" y2="${h*.88}" stroke="#E9ECF1" stroke-width="2" opacity=".5"/></svg>`;
+  };
+  const pic=(p,w,h)=>p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:art(p.k,w,h);
+  document.getElementById('grid').innerHTML=projects.map(p=>`<figure>${pic(p,300,400)}</figure>`).join('');
+  document.getElementById('list').innerHTML=projects.slice(0,6).map(p=>`<article>${pic(p,400,300)}<h3>${p.name}</h3><p>${p.type}</p></article>`).join('');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  const hero=document.getElementById('hero'),drift=document.getElementById('drift');
+  const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let raf=0;
+  if(fine)hero.addEventListener('mousemove',e=>{
+    if(raf)return;
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/(r.width/2)-1,y=(e.clientY-r.top)/(r.height/2)-1;
+      drift.style.setProperty('--x',(-x*40)+'px');drift.style.setProperty('--y',(-y*40)+'px');
+    });
+  });
+}
+</script>
+</body>
+</html>
