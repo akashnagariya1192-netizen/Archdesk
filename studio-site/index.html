@@ -4,123 +4,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nagariya Architects</title>
-<meta name="claude:search" content="Portfolio website for an architecture studio. A full-screen grid of project images drifts with the mouse behind a large centred studio name, with a short bio at bottom left. Below sit a project list, a studio section and contact details. Similar to a minimal architect or designer portfolio homepage.">
+<meta name="claude:search" content="Dark portfolio website for an architecture studio. The home page shows a drifting grid of project images behind a huge wide studio name; a projects page lists work in large uppercase rows with tags and year, highlighting the hovered row and showing its image beside the cursor. Also has studio, contact and project detail pages, a light mode and a giant scrolling footer wordmark. Similar to a minimal designer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alata&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#EEF0F4,#0E131B);--ink:light-dark(#24304A,#E8ECF2);--dim:light-dark(#66707E,#98A1AD);--line:light-dark(#D9DDE4,#2A3444);--gold:light-dark(#967321,#E2C677)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#000;--ink:#fff;--dim:#8d8d8d;--line:#262626;--acc:#C9A96E;--on-acc:#000;color-scheme:dark}
+:root.light{--bg:#fff;--ink:#0a0a0a;--dim:#6b6b6b;--line:#e2e2e2;--acc:#C9A96E;--on-acc:#000;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Archivo','Inter',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px);font-size:15px}
-header b{font:18px 'Alata',sans-serif;font-weight:400}
-nav{display:flex;gap:clamp(14px,3vw,32px)}
-nav a{text-decoration:none;padding:10px 0}
-nav a:hover,nav a:focus-visible{color:var(--gold)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wide{font-stretch:125%;font-weight:600;letter-spacing:-.02em}
+.cap{text-transform:uppercase;letter-spacing:.14em}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,5vw,96px)}
+
+header{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;color:#fff}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px}
+.logo{font-size:clamp(16px,1.8vw,24px)}
+nav{display:flex;gap:clamp(16px,4vw,64px);font-size:14px}
+nav a{padding:12px 0;opacity:.8}nav a:hover,nav a.on{opacity:1}
+#theme{justify-self:end;width:44px;height:44px;display:grid;place-items:center}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr auto;height:72px}nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;margin-top:-16px}nav a{font-size:12px}}
+
+main>section{display:none}main>section.show{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+
+/* home */
 .hero{position:relative;height:100svh;overflow:hidden}
 .drift{position:absolute;inset:-48px;display:flex;align-items:center;justify-content:center;transform:translate3d(var(--x,0),var(--y,0),0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px);padding:64px;width:100%;max-width:1280px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,64px);padding:64px;width:100%;max-width:1440px}
 .grid figure{margin:0;aspect-ratio:3/4;overflow:hidden;opacity:.6}
-.grid svg,.grid img{width:100%;height:100%;object-fit:cover;display:block}
-.veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 30%,transparent)}
-.hero h1{position:absolute;inset:0;z-index:2;margin:0;display:grid;place-items:center;text-align:center;font:400 clamp(48px,11vw,150px)/1.02 'Alata',sans-serif;letter-spacing:-.02em;padding:0 16px}
-.bio{position:absolute;z-index:2;left:clamp(16px,4vw,48px);bottom:clamp(28px,5vw,48px);max-width:380px;margin:0;color:color-mix(in srgb,var(--ink) 85%,transparent);font-size:clamp(14px,1.4vw,16px)}
-section.band{max-width:1240px;margin:0 auto;padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px);border-top:1px solid var(--line)}
-h2{font:400 clamp(32px,4.5vw,52px)/1.05 'Alata',sans-serif;margin:0 0 40px}
-.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:40px 28px}
-.work article svg{width:100%;aspect-ratio:4/3;display:block}
-.work h3{font:400 22px 'Alata',sans-serif;margin:14px 0 2px}
-.work p{margin:0;color:var(--dim);font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
-.cols p{margin:0 0 16px;max-width:62ch}
-.svc{list-style:none;padding:0;margin:0}
-.svc li{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
-.contact a{font:400 clamp(24px,3.4vw,40px) 'Alata',sans-serif;text-decoration:none;display:inline-block;padding:6px 0}
-.contact a:hover{color:var(--gold)}
-.note{color:var(--dim);font-size:13px;margin-top:28px}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px clamp(16px,4vw,48px);border-top:1px solid var(--line);color:var(--dim);font-size:14px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:48px 24px}.grid figure:nth-child(n+5){display:none}}
-@media(prefers-reduced-motion:reduce){.drift{transition:none;transform:none}html{scroll-behavior:auto}}
+.veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.hero h1{position:absolute;inset:0;z-index:2;margin:0;display:grid;place-items:center;text-align:center;font-size:clamp(44px,9.5vw,160px);line-height:.95;padding:0 16px}
+.bio{position:absolute;z-index:2;left:clamp(16px,4vw,80px);bottom:clamp(28px,5vw,64px);max-width:420px;margin:0;font-size:clamp(14px,1.4vw,18px);opacity:.85}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:96px 20px}.grid figure:nth-child(n+5){display:none}}
+svg.art,img.art{width:100%;height:100%;object-fit:cover;display:block}
+
+/* page head */
+.ph{padding:clamp(140px,18vw,240px) 0 clamp(48px,6vw,96px);font-size:clamp(56px,10vw,150px);line-height:.95;margin:0}
+
+/* projects list */
+.list{position:relative;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:16px;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.row .wrap{display:flex;align-items:center;gap:16px;width:100%}
+.row h3{margin:0;flex:1;font-weight:400;font-size:clamp(20px,2.6vw,36px);letter-spacing:.04em;text-transform:uppercase}
+.tags{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.tag{border:1px solid var(--line);padding:6px 14px;font-size:12px;color:var(--dim)}
+.yr{font-size:clamp(14px,1.4vw,20px);letter-spacing:.14em;color:var(--dim);width:4.5ch;text-align:right}
+.row:hover{background:var(--acc);color:var(--on-acc)}
+.row:hover .tag{border-color:var(--on-acc);color:var(--on-acc)}.row:hover .yr{color:var(--on-acc)}
+.peek{position:absolute;right:13%;top:0;width:min(32vw,460px);aspect-ratio:3/4;pointer-events:none;z-index:5;opacity:0;transform:translate3d(0,var(--py,0),0) scale(.96);transition:opacity .25s,transform .45s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.peek.on{opacity:1;transform:translate3d(0,var(--py,0),0) scale(1)}
+@media(max-width:720px){.tags{display:none}.peek{display:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px);padding-bottom:clamp(64px,10vw,140px)}
+.about p{font-size:clamp(17px,1.6vw,22px);margin:0 0 20px;max-width:56ch}
+.about figure{margin:0;aspect-ratio:4/5}
+.svc{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line)}
+.svc li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:18px}
+.svc span{color:var(--dim)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px);align-items:center;padding-block:clamp(140px,16vw,220px) clamp(64px,10vw,140px)}
+.contact h2{font-size:clamp(52px,7.5vw,120px);line-height:.98;margin:0 0 28px}
+.lead{color:var(--dim);font-size:clamp(17px,1.6vw,22px);margin:0 0 48px;max-width:30ch}
+.ci{display:flex;align-items:center;gap:20px;font-size:clamp(17px,1.5vw,21px);padding:12px 0}
+.ci svg{width:24px;flex:none;opacity:.8}
+.based{margin-top:48px}.based small{display:block;color:var(--dim);font-size:13px}
+.contact figure{margin:0;aspect-ratio:4/5}
+
+/* detail */
+.dmeta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:48px;color:var(--dim)}
+.dmeta b{display:block;color:var(--ink);font-weight:500}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;padding-bottom:64px}
+.dgrid figure{margin:0;aspect-ratio:4/3}.dgrid figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.dtext{font-size:clamp(17px,1.6vw,22px);max-width:60ch;margin:0 0 48px}
+.back{display:inline-block;padding:12px 0;margin-bottom:24px;color:var(--dim)}.back:hover{color:var(--ink)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,120px)}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px;padding-block:clamp(48px,6vw,96px)}
+.fcols h4{margin:0 0 16px;font-weight:400;font-size:13px;color:var(--dim)}
+.fcols p,.fcols a{display:block;margin:0 0 8px;font-size:16px}
+.fcols a:hover{color:var(--acc)}
+.mq{border-top:1px solid var(--line);overflow:hidden;padding:24px 0 8px}
+.mq div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font-size:clamp(72px,14vw,220px);line-height:1;white-space:nowrap;padding-right:.4em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.note{color:var(--dim);font-size:13px;padding:16px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drift{transform:none}}
 </style>
 </head>
 <body>
-<header><b>Nagariya Architects</b><nav><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav></header>
+<header><div class="wrap">
+  <a class="logo wide" href="#home">Nagariya Architects</a>
+  <nav class="cap"><a href="#projects">Projects</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+  <button id="theme" aria-label="Switch light or dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
 
-<section class="hero" id="hero">
-  <div class="drift" id="drift"><div class="grid" id="grid"></div></div>
-  <div class="veil"></div>
-  <h1>Nagariya Architects</h1>
-  <p class="bio">An architecture and interior design studio in Bhopal. We design homes, workplaces and public buildings shaped by climate, light and the way people use them.</p>
-</section>
-
-<section class="band" id="work">
-  <h2>Selected work</h2>
-  <div class="work" id="list"></div>
-  <p class="note">Sample projects and drawings. Replace with your own photos and details.</p>
-</section>
-
-<section class="band" id="studio">
-  <h2>Studio</h2>
-  <div class="cols">
-    <div>
-      <p>Nagariya Architects works from concept to site. Each project starts with the plot, the sun path and the brief, and ends with a building that is easy to live in and maintain.</p>
-      <p>We handle design, approvals, working drawings, BOQs and site supervision under one roof.</p>
-    </div>
-    <ul class="svc"><li>Residential architecture</li><li>Commercial and institutional buildings</li><li>Interior design</li><li>Planning and approvals</li><li>Site supervision</li></ul>
+<main>
+<section id="v-home">
+  <div class="hero" id="hero">
+    <div class="drift" id="drift"><div class="grid" id="grid"></div></div>
+    <div class="veil"></div>
+    <h1 class="wide">Nagariya Architects</h1>
+    <p class="bio">An architecture and interior design studio in Bhopal. We design homes, workplaces and public buildings shaped by climate, light and the way people use them.</p>
   </div>
 </section>
 
-<section class="band contact" id="contact">
-  <h2>Start a project</h2>
-  <a href="mailto:hello@example.com">hello@example.com</a><br>
-  <a href="tel:+910000000000">+91 00000 00000</a>
-  <p>Bhopal, Madhya Pradesh</p>
-  <p class="note">Placeholder email and phone. Replace before going live.</p>
+<section id="v-projects">
+  <div class="wrap"><h1 class="ph wide">Projects</h1></div>
+  <div class="list" id="list"><div class="peek" id="peek"></div></div>
+  <div class="wrap note">Sample projects. Replace with your own.</div>
 </section>
 
-<footer><span>© <span id="yr"></span> Nagariya Architects</span><span>Bhopal</span></footer>
+<section id="v-about">
+  <div class="wrap">
+    <h1 class="ph wide">Studio</h1>
+    <div class="about">
+      <div>
+        <p>Nagariya Architects works from first sketch to final handover. Every project starts with the plot, the sun path and the brief, and ends with a building that is easy to live in and maintain.</p>
+        <p>Design, approvals, working drawings, BOQs and site supervision are handled under one roof.</p>
+        <ul class="svc"><li>Residential architecture<span>Homes, villas, housing</span></li><li>Commercial<span>Offices, retail</span></li><li>Institutional<span>Schools, public buildings</span></li><li>Interior design<span>Turnkey interiors</span></li><li>Approvals and supervision<span>Drawings to site</span></li></ul>
+      </div>
+      <figure id="aboutImg"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="v-contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="wide">Let's build together.</h2>
+      <p class="lead">Planning a home, office or interior? Tell us about your site and brief.</p>
+      <a class="ci" href="mailto:hello@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>hello@example.com</a>
+      <a class="ci" href="https://instagram.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@nagariya.architects</a>
+      <a class="ci" href="tel:+910000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+91 00000 00000</a>
+      <div class="based"><small class="cap">Based in</small>Bhopal, Madhya Pradesh</div>
+      <p class="note">Email, Instagram handle and phone are placeholders.</p>
+    </div>
+    <figure id="contactImg"></figure>
+  </div>
+</section>
+
+<section id="v-detail"><div class="wrap" id="detail"></div></section>
+</main>
+
+<footer>
+  <div class="wrap fcols">
+    <div><h4 class="cap">Location</h4><p>Bhopal, MP</p><p>India</p></div>
+    <div><h4 class="cap">Gallery</h4><a href="#projects">Projects</a><a href="#about">Studio</a><a href="#contact">Contact</a></div>
+    <div><h4 class="cap">Contact</h4><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+910000000000">+91 00000 00000</a></div>
+    <div><h4 class="cap">Legal</h4><p style="color:var(--dim)">© <span id="yr"></span> Nagariya Architects</p></div>
+  </div>
+  <div class="mq" aria-hidden="true"><div><span class="wide">NAGARIYA ARCHITECTS —</span><span class="wide">NAGARIYA ARCHITECTS —</span></div></div>
+</footer>
 
 <script>
 {
-  // Edit this list: put your own photos in images/ and set img:'images/file.jpg'
+  // EDIT HERE. Add photos: put files in images/ and set img:'images/name.jpg' (and gallery:[...]).
   const projects=[
-    {name:'Courtyard House',type:'Residence',k:0},
-    {name:'Lakeview Offices',type:'Commercial',k:1},
-    {name:'Brick Villa',type:'Residence',k:2},
-    {name:'Library Pavilion',type:'Institutional',k:3},
-    {name:'Terrace Homes',type:'Housing',k:4},
-    {name:'Studio Interior',type:'Interior',k:5},
-    {name:'Hillside Retreat',type:'Residence',k:6},
-    {name:'Market Hall',type:'Public',k:7}
+    {id:'courtyard-house',name:'Courtyard House',tags:['Residential','Villa'],year:2024,place:'Bhopal',area:'4,200 sq ft',text:'A family home arranged around a shaded central courtyard that pulls breeze through every room.'},
+    {id:'lakeview-offices',name:'Lakeview Offices',tags:['Commercial','Workplace'],year:2024,place:'Bhopal',area:'18,000 sq ft',text:'A four-storey office block with deep window reveals to cut glare and heat gain.'},
+    {id:'brick-villa',name:'Brick Villa',tags:['Residential','Brick'],year:2024,place:'Sehore',area:'3,600 sq ft',text:'Exposed brick, jaali screens and a stepped roof terrace.'},
+    {id:'library-pavilion',name:'Library Pavilion',tags:['Institutional','Public'],year:2023,place:'Bhopal',area:'6,500 sq ft',text:'A reading hall lit from above with north-facing clerestories.'},
+    {id:'terrace-homes',name:'Terrace Homes',tags:['Housing','Residential'],year:2023,place:'Indore',area:'12 units',text:'Row houses with private terraces stepping down the slope.'},
+    {id:'studio-interior',name:'Studio Interior',tags:['Interior','Workspace'],year:2023,place:'Bhopal',area:'1,800 sq ft',text:'A warm, timber-lined design studio with flexible work tables.'},
+    {id:'hillside-retreat',name:'Hillside Retreat',tags:['Residential','Weekend home'],year:2022,place:'Pachmarhi',area:'2,900 sq ft',text:'Stone walls and wide verandahs looking over the valley.'},
+    {id:'market-hall',name:'Market Hall',tags:['Public','Concept'],year:2022,place:'Bhopal',area:'22,000 sq ft',text:'A naturally ventilated market under a folded concrete roof.'}
   ];
-  const tones=['#24304A','#B8912F','#3A6EA5','#7F8A99','#1C2532','#C9A96E','#556070','#967321'];
-  const art=(i,w,h)=>{
-    const c=tones[i%8],d=tones[(i+3)%8],s=(i*37)%60;
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${projects[i].name}">
-<rect width="${w}" height="${h}" fill="${c}"/>
-<rect x="${w*.12}" y="${h*.38+s}" width="${w*.76}" height="${h*.5}" fill="${d}" opacity=".85"/>
-<rect x="${w*.22+s}" y="${h*.2}" width="${w*.4}" height="${h*.3}" fill="#E9ECF1" opacity=".9"/>
-<g fill="${c}" opacity=".7">${[0,1,2,3].map(j=>`<rect x="${w*.18+j*w*.17}" y="${h*.56+s}" width="${w*.09}" height="${h*.14}"/>`).join('')}</g>
-<line x1="0" y1="${h*.88}" x2="${w}" y2="${h*.88}" stroke="#E9ECF1" stroke-width="2" opacity=".5"/></svg>`;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const skies=['#1b2340','#2a1d18','#14262b','#24304A','#2b2416','#1f1f24','#16211a','#2a1a24'];
+  const art=(i,w,h,v=0)=>{
+    const k=(i+v)%8,sky=skies[k],s=((i*37+v*23)%40)/100,warm=['#C9A96E','#B8912F','#E2C677'][k%3];
+    const win=[0,1,2,3,4].map(j=>`<rect x="${w*(.16+j*.14)}" y="${h*(.55+s*.4)}" width="${w*.07}" height="${h*.12}" fill="${j%2?warm:'#0006'}"/>`).join('');
+    return `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(projects[i].name)}"><defs><linearGradient id="g${i}${v}${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${i}${v}${w})"/><rect x="${w*.1}" y="${h*(.42+s*.3)}" width="${w*.8}" height="${h}" fill="#d9d4ca" opacity=".9"/><rect x="${w*(.22+s*.3)}" y="${h*(.25+s*.3)}" width="${w*.45}" height="${h*.2}" fill="#eee9df"/><rect x="${w*.06}" y="${h*(.4+s*.3)}" width="${w*.88}" height="${h*.025}" fill="#111"/>${win}<rect y="${h*.9}" width="${w}" height="${h*.1}" fill="#0a0a0a"/></svg>`;
   };
-  const pic=(p,w,h)=>p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:art(p.k,w,h);
-  document.getElementById('grid').innerHTML=projects.map(p=>`<figure>${pic(p,300,400)}</figure>`).join('');
-  document.getElementById('list').innerHTML=projects.slice(0,6).map(p=>`<article>${pic(p,400,300)}<h3>${p.name}</h3><p>${p.type}</p></article>`).join('');
-  document.getElementById('yr').textContent=new Date().getFullYear();
+  const pic=(p,w,h,v=0)=>{const src=v?(p.gallery||[])[v-1]:p.img;return src?`<img class="art" src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:art(projects.indexOf(p),w,h,v)};
+  const $=id=>document.getElementById(id);
 
-  const hero=document.getElementById('hero'),drift=document.getElementById('drift');
-  const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let raf=0;
-  if(fine)hero.addEventListener('mousemove',e=>{
-    if(raf)return;
-    raf=requestAnimationFrame(()=>{
-      raf=0;
-      const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/(r.width/2)-1,y=(e.clientY-r.top)/(r.height/2)-1;
-      drift.style.setProperty('--x',(-x*40)+'px');drift.style.setProperty('--y',(-y*40)+'px');
-    });
+  $('grid').innerHTML=projects.map(p=>`<figure>${pic(p,300,400)}</figure>`).join('');
+  $('list').insertAdjacentHTML('beforeend',projects.map((p,i)=>`<a class="row" href="#p-${p.id}" data-i="${i}"><div class="wrap"><h3>${esc(p.name)}</h3><div class="tags cap">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="yr">${p.year}</span></div></a>`).join(''));
+  $('aboutImg').innerHTML=art(3,400,500,2);
+  $('contactImg').innerHTML=art(0,400,500,3);
+  $('yr').textContent=new Date().getFullYear();
+
+  // hover preview
+  const list=$('list'),peek=$('peek');let cur=-1;
+  list.addEventListener('mousemove',e=>{
+    const row=e.target.closest('.row');if(!row){peek.classList.remove('on');cur=-1;return}
+    const i=+row.dataset.i;if(i!==cur){cur=i;peek.innerHTML=pic(projects[i],460,613)}
+    const r=list.getBoundingClientRect(),h=peek.offsetHeight;
+    peek.style.setProperty('--py',Math.max(0,Math.min(r.height-h,e.clientY-r.top-h/2))+'px');
+    peek.classList.add('on');
   });
+  list.addEventListener('mouseleave',()=>{peek.classList.remove('on');cur=-1});
+
+  // parallax
+  const hero=$('hero'),drift=$('drift');let raf=0;
+  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    hero.addEventListener('mousemove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();drift.style.setProperty('--x',(-((e.clientX-r.left)/(r.width/2)-1)*40)+'px');drift.style.setProperty('--y',(-((e.clientY-r.top)/(r.height/2)-1)*40)+'px')})});
+
+  // theme
+  const root=document.documentElement;
+  try{if(localStorage.getItem('na-theme')==='light')root.classList.add('light')}catch(e){}
+  if(root.dataset.theme==='light')root.classList.add('light');
+  $('theme').onclick=()=>{root.classList.toggle('light');try{localStorage.setItem('na-theme',root.classList.contains('light')?'light':'dark')}catch(e){}};
+
+  // routing
+  const route=()=>{
+    let h=location.hash.slice(1)||'home',v=h;
+    if(h.startsWith('p-')){
+      const p=projects.find(x=>'p-'+x.id===h);
+      if(p){v='detail';$('detail').innerHTML=`<h1 class="ph wide" style="padding-bottom:32px">${esc(p.name)}</h1><a class="back" href="#projects">← All projects</a><div class="dmeta"><div>Type<b>${p.tags.map(esc).join(', ')}</b></div><div>Location<b>${esc(p.place)}</b></div><div>Year<b>${p.year}</b></div><div>Size<b>${esc(p.area)}</b></div></div><p class="dtext">${esc(p.text)}</p><div class="dgrid">${[0,1,2].map(n=>`<figure>${pic(p,n?600:1200,n?450:600,n)}</figure>`).join('')}</div>`}else v='projects';
+    }
+    if(!$('v-'+v))v='home';
+    document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
+    document.querySelector('footer').style.display=v==='home'?'none':'';
+    window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
 }
 </script>
 </body>
