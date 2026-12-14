@@ -711,7 +711,7 @@ body.priv .privtoggle{background:var(--gold)}
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#24304A">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ArchDesk">
@@ -5531,8 +5531,13 @@ html[data-theme=dark] .ad-sync-cmp>div{background:rgba(255,255,255,.06)}
  if(!st.pcId){st.pcId=Math.random().toString(36).slice(2,8);st.pc='PC '+st.pcId.slice(0,3).toUpperCase();keep();}
 
  // Canonical hash of the records only (form fields and dates set on load are ignored).
- const canon=v=>Array.isArray(v)?'['+v.map(canon).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v??null);
- const hash=S=>{const s={...S};delete s.activity;const str=canon(s);let h1=0x811c9dc5,h2=0x01000193;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=Math.imul(h2^c,2246822519)>>>0;}return h1.toString(16)+h2.toString(16)+':'+str.length;};
+ // v2 ignores internal record ids: some lists (blank tile rows, leads) get fresh ids on every
+ // load, which made a device that was only opened look "changed" and caused false conflicts.
+ const canon=(v,noId)=>Array.isArray(v)?'['+v.map(x=>canon(x,noId)).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined&&!(noId&&k==='id')).map(k=>JSON.stringify(k)+':'+canon(v[k],noId)).join(',')+'}':JSON.stringify(v??null);
+ const mk=noId=>S=>{const s={...S};delete s.activity;const str=canon(s,noId);let h1=0x811c9dc5,h2=0x01000193;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=Math.imul(h2^c,2246822519)>>>0;}return (noId?'v2:':'')+h1.toString(16)+h2.toString(16)+':'+str.length;};
+ const hash=mk(true),hashV1=mk(false);
+ // Bases saved by the old hash: upgrade when this device has not changed since, so no false conflict.
+ if(st.base&&!/^v2:/.test(st.base)){try{const raw=JSON.parse(localStorage.getItem('nagariya_archdesk_v1'));if(raw&&raw.S&&hashV1(raw.S)===st.base)st.base=hash(raw.S);else st.base=null;}catch(e){st.base=null;}keep();}
  const counts=S=>`${(S.projects||[]).length} projects · ${(S.income||[]).length} payments · ${(S.leads||[]).length} leads`;
  const isEmpty=S=>!(S.projects||[]).length&&!(S.income||[]).length&&!(S.leads||[]).length&&!(S.expenses||[]).length;
  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleString('en-IN');};
@@ -5633,7 +5638,7 @@ html[data-theme=dark] .ad-sync-cmp>div{background:rgba(255,255,255,.06)}
  window.addEventListener('focus',()=>handle()&&check('focus'));
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&handle())check('visible');});
  setInterval(()=>{if(document.visibilityState==='visible'&&handle())check('interval');},60000);
- window.ADSync={check,state:st,hash,_conflict:()=>conflict};
+ window.ADSync={check,state:st,hash,hashV1,_conflict:()=>conflict};
  paint();setTimeout(()=>{if(handle())check('start');},1500);
 })();
 </script><style id="ad-cloud-sync-css">.ad-cloud-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}
@@ -5659,6 +5664,8 @@ html[data-theme=dark] .ad-sync-cmp>div{background:rgba(255,255,255,.06)}
  const isEmpty=S=>!(S.projects||[]).length&&!(S.income||[]).length&&!(S.leads||[]).length&&!(S.expenses||[]).length;
  const ago=t=>{const m=Math.round((Date.now()-new Date(t).getTime())/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleString('en-IN');};
  const on=()=>!!(st.url&&st.key&&st.refresh);
+ const rowHash=row=>/^v2:/.test(row.hash||'')?row.hash:hash(row.data.S);
+ if(st.base&&!/^v2:/.test(st.base)&&window.ADSync?.hashV1){try{const raw=JSON.parse(localStorage.getItem('nagariya_archdesk_v1'));st.base=raw&&raw.S&&ADSync.hashV1(raw.S)===st.base?hash(raw.S):null;}catch(e){st.base=null;}keep();}
 
  // ---- Supabase REST (no library) ----
  const base=()=>st.url.replace(/\/+$/,'');
@@ -5693,8 +5700,9 @@ html[data-theme=dark] .ad-sync-cmp>div{background:rgba(255,255,255,.06)}
   let row;try{row=await getRow();}catch(e){return fail(e);}
   const local=ADStore.capture(),lh=hash(local.S);
   try{
+   if(!row&&isEmpty(local.S)){status('The cloud is empty and so is this device. Sign in on the device that has your data first.','warn');return;}
    if(!row){const r=await insertRow(local,lh);done(lh,r?.rev||1,'Uploaded this device\'s data to the cloud.');return;}
-   const rh=row.hash||hash(row.data.S);st.other={dev:row.device,at:row.updated_at};
+   const rh=rowHash(row);st.other={dev:row.device,at:row.updated_at};
    if(rh===lh){done(lh,row.rev,'In sync.');return;}
    if(st.base&&rh===st.base){const r=await updateRow(local,lh,row.rev);
     if(!r){if(depth<2)return run(reason,depth+1);return status('Cloud copy kept changing; try Sync now.','warn');}
@@ -5709,7 +5717,7 @@ html[data-theme=dark] .ad-sync-cmp>div{background:rgba(255,255,255,.06)}
  async function load(row,label){
   const ok=ADStore.apply(row.data,label);conflict=null;
   const now=ADStore.capture(),nh=hash(now.S);
-  if(nh!==(row.hash||hash(row.data.S))){try{const r=await updateRow(now,nh,row.rev);if(r)row.rev=r.rev;}catch(e){}}
+  if(nh!==(rowHash(row))){try{const r=await updateRow(now,nh,row.rev);if(r)row.rev=r.rev;}catch(e){}}
   st.base=nh;st.rev=row.rev;st.at=Date.now();keep();
   status(ok?label+' — '+counts(now.S)+'.':'Loaded, but saving on this device failed. Back up now.',ok?'':'warn');
  }
